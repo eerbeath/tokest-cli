@@ -1,0 +1,13 @@
+[project]
+name = "tokest-cli"
+version = "0.1.0"
+description = "Per-file token estimates from pluggable heuristics."
+authors = [{ name = "eerbeath" }]
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[project.scripts]
+tokest = "tokest.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["tokest*"]
