@@ -55,6 +55,20 @@ class ReportTest(unittest.TestCase):
         self.assertTrue(line.endswith("1"))
 
 
+class CacheTest(unittest.TestCase):
+    def test_second_run_reuses_rows(self):
+        with tempfile.TemporaryDirectory() as work, tempfile.TemporaryDirectory() as store:
+            root = Path(work)
+            (root / "a.md").write_text("alpha beta\n", encoding="utf-8")
+            cache = Path(store) / "cache.sqlite3"
+            first = cli.collect([root], "heuristic-v1", cache)
+            second = cli.collect([root], "heuristic-v1", cache)
+            self.assertEqual(
+                [row["tokens"] for row in first],
+                [row["tokens"] for row in second],
+            )
+
+
 class CliTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
